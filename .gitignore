@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Test coverage reports
+coverage/
+.nyc_output/
+
+# Environment variables and secrets
+.env
+.env.*
+
+# Logs
+npm-debug.log*
+
+# OS and editor artifacts
+.DS_Store
+Thumbs.db
