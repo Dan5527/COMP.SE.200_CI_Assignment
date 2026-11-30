@@ -50,7 +50,7 @@ describe('add.js manual test cases', () => {
     expect(add(subtotal, orange.price * orange.qty)).toBe(170);
   });
 
-  test('TN-27: given price * qty values where one quantity is missing, returns expected result', () => {
+  test('TN-27: given price * qty values where one quantity is missing, returns NaN', () => {
     const banana = { name: 'banana', price: 5, qty: 10 };
     const salmon = { name: 'salmon', price: 10, qty: 2 };
     const orange = { name: 'orange', price: 5 };
