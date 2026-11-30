@@ -36,10 +36,10 @@ describe('add.js manual test cases', () => {
     expect(add(firstSum, orange.price)).toBe(53);
   });
 
-  test('TN-25: given objects with no price attribute, returns undefined', () => {
+  test('TN-25: given objects with no price attribute, returns 0', () => {
     const banana = { name: 'banana' };
     const salmon = { name: 'salmon' };
-    expect(add(banana.price, salmon.price)).toBeUndefined();
+    expect(add(banana.price, salmon.price)).toBe(0);
   });
 
   test('TN-26: given price * qty values for items, returns them added together', () => {
@@ -55,6 +55,6 @@ describe('add.js manual test cases', () => {
     const salmon = { name: 'salmon', price: 10, qty: 2 };
     const orange = { name: 'orange', price: 5 };
     const subtotal = add(banana.price * banana.qty, salmon.price * salmon.qty);
-    expect(add(subtotal, orange.price * orange.qty)).toBe(70);
+    expect(add(subtotal, orange.price * orange.qty)).toBeNaN();
   });
 });

@@ -1,0 +1,71 @@
+
+> software-testing-assignment@1.0.0 coverage
+> NODE_OPTIONS=--experimental-vm-modules jest --coverage manual_add.test.js manual_toNumber.test.js
+
+(node:99760) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL test/manual_add.test.js
+  ● add.js manual test cases › TN-25: given objects with no price attribute, returns undefined
+
+    expect(received).toBeUndefined()
+
+    Received: 0
+
+      40 |     const banana = { name: 'banana' };
+      41 |     const salmon = { name: 'salmon' };
+    > 42 |     expect(add(banana.price, salmon.price)).toBeUndefined();
+         |                                             ^
+      43 |   });
+      44 |
+      45 |   test('TN-26: given price * qty values for items, returns them added together', () => {
+
+      at Object.<anonymous> (test/manual_add.test.js:42:45)
+
+  ● add.js manual test cases › TN-27: given price * qty values where one quantity is missing, returns expected result
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 70
+    Received: NaN
+
+      56 |     const orange = { name: 'orange', price: 5 };
+      57 |     const subtotal = add(banana.price * banana.qty, salmon.price * salmon.qty);
+    > 58 |     expect(add(subtotal, orange.price * orange.qty)).toBe(70);
+         |                                                      ^
+      59 |   });
+      60 | });
+
+      at Object.<anonymous> (test/manual_add.test.js:58:54)
+
+FAIL test/manual_toNumber.test.js
+  ● toNumber.js Unit Tests (Part 1 - Table C1) › TN-08: Given an Object with valueof() method returning object, should return the object
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "[object Object]"
+    Received: NaN
+
+      34 |   test('TN-08: Given an Object with valueof() method returning object, should return the object', () => {
+      35 |     const obj = { valueOf: () => ({ result: 5 }) };
+    > 36 |     expect(toNumber(obj)).toBe('[object Object]');
+         |                           ^
+      37 |   });
+      38 |
+      39 |   test('TN-09: Given a symbol containing a whole number, should return NaN', () => {
+
+      at Object.<anonymous> (test/manual_toNumber.test.js:36:27)
+
+-------------|---------|----------|---------|---------|-------------------
+File         | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------|---------|----------|---------|---------|-------------------
+All files    |     100 |     86.2 |     100 |     100 |                   
+ add.js      |     100 |      100 |     100 |     100 |                   
+ isObject.js |     100 |      100 |     100 |     100 |                   
+ isSymbol.js |     100 |      100 |     100 |     100 |                   
+ toNumber.js |     100 |    81.81 |     100 |     100 | 52,56,61-62       
+-------------|---------|----------|---------|---------|-------------------
+Test Suites: 2 failed, 2 total
+Tests:       3 failed, 24 passed, 27 total
+Snapshots:   0 total
+Time:        0.289 s, estimated 1 s
+Ran all test suites matching /manual_add.test.js|manual_toNumber.test.js/i.

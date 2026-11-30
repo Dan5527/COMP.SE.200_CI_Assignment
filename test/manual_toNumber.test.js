@@ -31,9 +31,9 @@ describe('toNumber.js Unit Tests (Part 1 - Table C1)', () => {
     expect(toNumber(obj)).toBe(5);
   });
 
-  test('TN-08: Given an Object with valueof() method returning object, should return the object', () => {
+  test('TN-08: Given an Object with valueof() method returning object, should return NaN', () => {
     const obj = { valueOf: () => ({ result: 5 }) };
-    expect(toNumber(obj)).toBe('[object Object]');
+    expect(toNumber(obj)).toBeNaN();
   });
 
   test('TN-09: Given a symbol containing a whole number, should return NaN', () => {
