@@ -1,0 +1,33 @@
+name: Coverage
+
+# Tells github when to run the workflow
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# runner, groups tasks
+jobs:
+  coveralls:
+    runs-on: ubuntu-latest                  # creates a virtual Linux machine for each run
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4           # Get environment variables / context ie repo, url
+        
+      - name: Set up Node.js                # JavaScript runtime environment that lets you run JavaScript outside a web browser
+        uses: actions/setup-node@v4         # Installs the Node.js binary on the virtual runner
+        with:
+          node-version: '20'
+          cache: 'npm'
+      
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run Jest with coverage        # Runs test suite and generates coverage/lcov.info
+        run: npm run coverage               # Looks up coverage under "scripts" in package.json to know which tests to run
+
+      - name: Upload coverage to Coveralls  # Sends coverage/lcov.info to Coveralls so the dashboard updates
+        uses: coverallsapp/github-action@master
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          file: ./coverage/lcov.info
