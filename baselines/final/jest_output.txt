@@ -1,0 +1,244 @@
+
+> software-testing-assignment@1.0.0 coverage
+> NODE_OPTIONS=--experimental-vm-modules jest --coverage
+
+(node:30902) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL test/chunk.test.js
+  ● chunk.js — splitting arrays into fixed-size chunks › splits an array evenly when length is divisible by chunk size
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 4
+    + Received  + 1
+
+      Array [
+        Array [
+    -     "a",
+    -     "b",
+    -   ],
+    -   Array [
+          "c",
+          "d",
+        ],
+    +   undefined,
+      ]
+
+      4 | describe('chunk.js — splitting arrays into fixed-size chunks', () => {
+      5 |   test('splits an array evenly when length is divisible by chunk size', () => {
+    > 6 |     expect(chunk(['a', 'b', 'c', 'd'], 2)).toEqual([
+        |                                            ^
+      7 |       ['a', 'b'],
+      8 |       ['c', 'd'],
+      9 |     ]);
+
+      at Object.<anonymous> (test/chunk.test.js:6:44)
+
+  ● chunk.js — splitting arrays into fixed-size chunks › includes a shorter trailing chunk when length is not divisible by size
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 8
+    + Received  + 3
+
+      Array [
+        Array [
+    -     "a",
+    -     "b",
+    -   ],
+    -   Array [
+    -     "c",
+    -     "d",
+    -   ],
+    -   Array [
+          "e",
+    +     undefined,
+        ],
+    +   undefined,
+    +   undefined,
+      ]
+
+      11 |
+      12 |   test('includes a shorter trailing chunk when length is not divisible by size', () => {
+    > 13 |     expect(chunk(['a', 'b', 'c', 'd', 'e'], 2)).toEqual([
+         |                                                 ^
+      14 |       ['a', 'b'],
+      15 |       ['c', 'd'],
+      16 |       ['e'],
+
+      at Object.<anonymous> (test/chunk.test.js:13:49)
+
+  ● chunk.js — splitting arrays into fixed-size chunks › handles non-positive, zero, or omitted chunk sizes
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 6
+    + Received  + 2
+
+      Array [
+        Array [
+    -     "a",
+    -   ],
+    -   Array [
+    -     "b",
+    -   ],
+    -   Array [
+          "c",
+        ],
+    +   undefined,
+    +   undefined,
+      ]
+
+      27 |     expect(chunk(['a', 'b', 'c'], 0)).toEqual([]);
+      28 |     expect(chunk(['a', 'b', 'c'], -1)).toEqual([]);
+    > 29 |     expect(chunk(['a', 'b', 'c'])).toEqual([['a'], ['b'], ['c']]);
+         |                                    ^
+      30 |   });
+      31 | });
+
+      at Object.<anonymous> (test/chunk.test.js:29:36)
+
+FAIL test/defaultTo.test.js
+  ● defaultTo.js — fallback defaults for missing or NaN values › returns default value for undefined, null, and NaN
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 10
+    Received: NaN
+
+      13 |     expect(defaultTo(undefined, 10)).toBe(10);
+      14 |     expect(defaultTo(null, 10)).toBe(10);
+    > 15 |     expect(defaultTo(NaN, 10)).toBe(10);
+         |                                ^
+      16 |   });
+      17 |
+      18 |   test('works with strings, objects, and arrays as defaults', () => {
+
+      at Object.<anonymous> (test/defaultTo.test.js:15:32)
+
+FAIL test/clamp.test.js
+  ● clamp.js — stock, quantity, and price range clamping (Must) › clamps value above upper bound down to upper bound
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 100
+    Received: 0
+
+       9 |
+      10 |   test('clamps value above upper bound down to upper bound', () => {
+    > 11 |     expect(clamp(150, 0, 100)).toBe(100);
+         |                                ^
+      12 |     expect(clamp(25.5, 0, 19.99)).toBe(19.99);
+      13 |   });
+      14 |
+
+      at Object.<anonymous> (test/clamp.test.js:11:32)
+
+  ● clamp.js — stock, quantity, and price range clamping (Must) › keeps value unchanged when strictly inside or equal to bounds
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 50
+    Received: 0
+
+      14 |
+      15 |   test('keeps value unchanged when strictly inside or equal to bounds', () => {
+    > 16 |     expect(clamp(50, 0, 100)).toBe(50);
+         |                               ^
+      17 |     expect(clamp(0, 0, 100)).toBe(0);
+      18 |     expect(clamp(100, 0, 100)).toBe(100);
+      19 |   });
+
+      at Object.<anonymous> (test/clamp.test.js:16:31)
+
+  ● clamp.js — stock, quantity, and price range clamping (Must) › handles negative and zero boundary values
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: -5
+    Received: -10
+
+      20 |
+      21 |   test('handles negative and zero boundary values', () => {
+    > 22 |     expect(clamp(-5, -10, -1)).toBe(-5);
+         |                                ^
+      23 |     expect(clamp(-15, -10, -1)).toBe(-10);
+      24 |     expect(clamp(0, -10, -1)).toBe(-1);
+      25 |   });
+
+      at Object.<anonymous> (test/clamp.test.js:22:32)
+
+  ● clamp.js — stock, quantity, and price range clamping (Must) › handles numeric strings and edge values such as 0 or NaN
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 5
+    Received: 0
+
+      26 |
+      27 |   test('handles numeric strings and edge values such as 0 or NaN', () => {
+    > 28 |     expect(clamp('5', 0, 10)).toBe(5);
+         |                               ^
+      29 |     expect(clamp(NaN, 0, 100)).toBeNaN();
+      30 |   });
+      31 | });
+
+      at Object.<anonymous> (test/clamp.test.js:28:31)
+
+FAIL test/eq.test.js
+  ● eq.js — value equality for matching rules (Must) › handles null, undefined, and cross-type comparisons
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      28 |     expect(eq(null, null)).toBe(true);
+      29 |     expect(eq(undefined, undefined)).toBe(true);
+    > 30 |     expect(eq(null, undefined)).toBe(false);
+         |                                 ^
+      31 |     expect(eq('42', 42)).toBe(false);
+      32 |     expect(eq(true, 1)).toBe(false);
+      33 |   });
+
+      at Object.<anonymous> (test/eq.test.js:30:33)
+
+PASS test/isLength.test.js
+PASS test/upperFirst.test.js
+PASS test/ai_toNumber.test.js
+PASS test/isEmpty.test.js
+PASS test/ai_add.test.js
+PASS test/manual_toNumber.test.js
+PASS test/ceil.test.js
+PASS test/manual_add.test.js
+-----------------|---------|----------|---------|---------|-------------------
+File             | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-----------------|---------|----------|---------|---------|-------------------
+All files        |   89.62 |    67.16 |   73.68 |   90.38 |                   
+ add.js          |     100 |      100 |     100 |     100 |                   
+ ceil.js         |     100 |      100 |     100 |     100 |                   
+ chunk.js        |     100 |    85.71 |     100 |     100 | 24                
+ clamp.js        |     100 |       60 |     100 |     100 | 22-24,26          
+ defaultTo.js    |     100 |      100 |     100 |     100 |                   
+ eq.js           |     100 |      100 |     100 |     100 |                   
+ isArguments.js  |       0 |        0 |       0 |       0 | 20                
+ isArrayLike.js  |     100 |      100 |     100 |     100 |                   
+ isBuffer.js     |   85.71 |    41.17 |       0 |     100 | 4-16              
+ isEmpty.js      |   92.85 |    68.42 |     100 |   92.85 | 59                
+ isLength.js     |     100 |      100 |     100 |     100 |                   
+ isObject.js     |     100 |      100 |     100 |     100 |                   
+ isObjectLike.js |       0 |        0 |       0 |       0 | 24                
+ isSymbol.js     |     100 |      100 |     100 |     100 |                   
+ isTypedArray.js |      60 |    33.33 |       0 |      60 | 27-28             
+ slice.js        |   81.25 |    43.75 |     100 |   81.25 | 24,30,33          
+ toFinite.js     |   77.77 |    58.33 |     100 |   77.77 | 34-35             
+ toInteger.js    |     100 |       50 |     100 |     100 | 32                
+ toNumber.js     |     100 |      100 |     100 |     100 |                   
+ upperFirst.js   |     100 |      100 |     100 |     100 |                   
+-----------------|---------|----------|---------|---------|-------------------
+
+Test Suites: 4 failed, 8 passed, 12 total
+Tests:       9 failed, 76 passed, 85 total
+Snapshots:   0 total
+Time:        0.99 s, estimated 1 s
+Ran all test suites.
