@@ -1,0 +1,23 @@
+
+> software-testing-assignment@1.0.0 coverage
+> NODE_OPTIONS=--experimental-vm-modules jest --coverage ai_add.test.js ai_toNumber.test.js
+
+(node:6023) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS test/ai_toNumber.test.js
+PASS test/ai_add.test.js
+-------------|---------|----------|---------|---------|-------------------
+File         | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------|---------|----------|---------|---------|-------------------
+All files    |     100 |      100 |     100 |     100 |                   
+ add.js      |     100 |      100 |     100 |     100 |                   
+ isObject.js |     100 |      100 |     100 |     100 |                   
+ isSymbol.js |     100 |      100 |     100 |     100 |                   
+ toNumber.js |     100 |      100 |     100 |     100 |                   
+-------------|---------|----------|---------|---------|-------------------
+
+Test Suites: 2 passed, 2 total
+Tests:       26 passed, 26 total
+Snapshots:   0 total
+Time:        0.263 s, estimated 1 s
+Ran all test suites matching /ai_add.test.js|ai_toNumber.test.js/i.
